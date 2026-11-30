@@ -1,7 +1,16 @@
 
+FROM maven:3.9.9-eclipse-temurin-17 AS build
+
+WORKDIR /app
+
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn clean package -DskipTests
+
 FROM payara/server-full:6.2025.4-jdk17
 
-COPY target/infoi_luizFelype-1.0-SNAPSHOT.war \
+COPY --from=build /app/target/infoi_luizFelype-1.0-SNAPSHOT.war \
      $DEPLOY_DIR/infoi_luizFelype.war
 
 EXPOSE 8080
