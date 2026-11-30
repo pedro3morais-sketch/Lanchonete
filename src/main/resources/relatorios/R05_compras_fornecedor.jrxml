@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="R05_compras_fornecedor"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <queryString>
+        <![CDATA[
+        SELECT fo.idFornecedor,
+               fo.nome AS fornecedor,
+               fo.cnpj,
+               COUNT(DISTINCT co.idCompra) AS totalCompras,
+               COALESCE(SUM(ic.quantidade), 0) AS totalItens,
+               COALESCE(SUM(ic.quantidade * ic.preco), 0) AS totalComprado
+        FROM fornecedores fo
+        LEFT JOIN compra co ON co.idFornecedor = fo.idFornecedor
+        LEFT JOIN itenscompra ic ON ic.idCompra = co.idCompra
+        GROUP BY fo.idFornecedor, fo.nome, fo.cnpj
+        ORDER BY totalComprado DESC
+        ]]>
+    </queryString>
+
+    <field name="idFornecedor" class="java.lang.Integer"/>
+    <field name="fornecedor" class="java.lang.String"/>
+    <field name="cnpj" class="java.lang.String"/>
+    <field name="totalCompras" class="java.lang.Long"/>
+    <field name="totalItens" class="java.math.BigDecimal"/>
+    <field name="totalComprado" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="45">
+            <staticText>
+                <reportElement x="0" y="5" width="555" height="25"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Relatório de Compras por Fornecedor]]></text>
+            </staticText>
+            <line>
+                <reportElement x="0" y="38" width="555" height="1"/>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="25">
+            <staticText>
+                <reportElement x="0" y="0" width="40" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Cód.]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="40" y="0" width="165" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Fornecedor]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="205" y="0" width="110" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[CNPJ]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="315" y="0" width="65" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Compras]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="380" y="0" width="75" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Itens]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="455" y="0" width="100" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total Comprado]]></text>
+            </staticText>
+            <line>
+                <reportElement x="0" y="22" width="555" height="1"/>
+            </line>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="40" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{idFornecedor}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="40" y="0" width="165" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{fornecedor}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="205" y="0" width="110" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{cnpj}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0" isBlankWhenNull="true">
+                <reportElement x="315" y="0" width="65" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{totalCompras}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0" isBlankWhenNull="true">
+                <reportElement x="380" y="0" width="75" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{totalItens}]]></textFieldExpression>
+            </textField>
+            <textField pattern="R$ #,##0.00" isBlankWhenNull="true">
+                <reportElement x="455" y="0" width="100" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{totalComprado}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="25">
+            <textField>
+                <reportElement x="435" y="5" width="120" height="15"/>
+                <textElement textAlignment="Right">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>
