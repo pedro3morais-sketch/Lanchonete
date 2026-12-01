@@ -8,12 +8,12 @@ import java.util.List;
 public class CompraDao extends GenericoDAO<Compra> {
 
     public void salvar(Compra objCompra) {
-        String sql = "INSERT INTO Compra(dataCompra, idFornecedor, idFuncionario) VALUES(?,?,?)";
+        String sql = "INSERT INTO compra(dataCompra, idFornecedor, idFuncionario) VALUES(?,?,?)";
         save(sql, objCompra.getDataCompra(), objCompra.getFornecedor().getIdFornecedor(), objCompra.getFuncionario().getIdFuncionario());
     }
 
     public int buscarUltimoId() {
-        String sql = "SELECT * FROM Compra ORDER BY idCompra DESC LIMIT 1";
+        String sql = "SELECT * FROM compra ORDER BY idCompra DESC LIMIT 1";
         List<Compra> lista = buscarTodos(sql, new CompraRowMapper());
         if (lista != null && !lista.isEmpty()) {
             return lista.get(0).getIdCompra();
@@ -22,22 +22,22 @@ public class CompraDao extends GenericoDAO<Compra> {
     }
 
     public void alterar(Compra objCompra) {
-        String sql = "UPDATE Compra SET dataCompra=?, idFornecedor=?, idFuncionario=? WHERE idCompra=?";
+        String sql = "UPDATE compra SET dataCompra=?, idFornecedor=?, idFuncionario=? WHERE idCompra=?";
         save(sql, objCompra.getDataCompra(), objCompra.getFornecedor().getIdFornecedor(), objCompra.getFuncionario().getIdFuncionario(), objCompra.getIdCompra());
     }
 
     public void excluir(Compra objCompra) {
-        String sql = "DELETE FROM Compra WHERE idCompra=?";
+        String sql = "DELETE FROM compra WHERE idCompra=?";
         save(sql, objCompra.getIdCompra());
     }
 
     public List<Compra> buscarTodosCompras() {
-        String sql = "SELECT * FROM Compra";
+        String sql = "SELECT * FROM compra";
         return buscarTodos(sql, new CompraRowMapper());
     }
 
     public Compra buscarCompraPorId(int id) {
-        String sql = "SELECT * FROM Compra WHERE idCompra=?";
+        String sql = "SELECT * FROM compra WHERE idCompra=?";
         return buscarPorId(sql, new CompraRowMapper(), id);
     }
 

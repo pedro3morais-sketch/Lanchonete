@@ -15,27 +15,27 @@ import java.util.List;
 public class MesaDao extends GenericoDAO<Mesa> {
 
     public void salvar(Mesa objMesa) {
-        String sql = "INSERT INTO MESA(NUMERO, CAPACIDADE) VALUES(?,?)";
+        String sql = "INSERT INTO mesa(NUMERO, CAPACIDADE) VALUES(?,?)";
         save(sql, objMesa.getNumero(), objMesa.getCapacidade());
     }
 
     public void alterar(Mesa objMesa) {
-        String sql = "UPDATE MESA SET NUMERO=?, CAPACIDADE=?, DATANASCIMENTO=?, ENDERECO=?, EMAIL=? WHERE IDMESA=?";
+        String sql = "UPDATE masa SET NUMERO=?, CAPACIDADE=?, DATANASCIMENTO=?, ENDERECO=?, EMAIL=? WHERE idMesa=?";
         save(sql, objMesa.getNumero(), objMesa.getCapacidade());    
     }
 
     public void excluir(Mesa objMesa) {
-        String sql = "DELETE FROM MESA WHERE IDMESA=?";
+        String sql = "DELETE FROM mesa WHERE idMesa=?";
         save(sql, objMesa.getIdMesa());
     }
 
     public List<Mesa> buscarTodosMesas() {
-        String sql = "SELECT * FROM MESA";
+        String sql = "SELECT * FROM mesa";
         return buscarTodos(sql, new MesaRowMapper());
     }
 
     public Mesa buscarMesaPorId(int id) {
-        String sql = "SELECT * FROM MESA WHERE IDMESA=?";
+        String sql = "SELECT * FROM mesa WHERE idMesa=?";
         return buscarPorId(sql, new MesaRowMapper(), id);
     }
 
@@ -45,7 +45,7 @@ public class MesaDao extends GenericoDAO<Mesa> {
         public Mesa mapRow(ResultSet rs) throws SQLException {
             Mesa objMesa = new Mesa();
 
-            objMesa.setIdMesa(rs.getInt("IDMESA"));
+            objMesa.setIdMesa(rs.getInt("idMesa"));
             objMesa.setNumero(rs.getDouble("NUMERO"));
             objMesa.setCapacidade(rs.getDouble("CAPACIDADE"));
 

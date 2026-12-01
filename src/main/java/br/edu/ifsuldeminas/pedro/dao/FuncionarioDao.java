@@ -15,27 +15,27 @@ import java.util.List;
 public class FuncionarioDao extends GenericoDAO<Funcionario> {
 
     public void salvar(Funcionario objFuncionario) {
-        String sql = "INSERT INTO FUNCIONARIO(NOME, CARGO, SALARIO) VALUES(?,?,?)";
+        String sql = "INSERT INTO funcionario(NOME, CARGO, SALARIO) VALUES(?,?,?)";
         save(sql, objFuncionario.getNome(), objFuncionario.getCargo(), objFuncionario.getSalario());
     }
 
     public void alterar(Funcionario objFuncionario) {
-        String sql = "UPDATE FUNCIONARIO SET NOME=?, CARGO=?, SALARIO=?, DATANASCIMENTO=?, ENDERECO=?, EMAIL=? WHERE IDFUNCIONARIO=?";
+        String sql = "UPDATE funcionario SET NOME=?, CARGO=?, SALARIO=?, DATANASCIMENTO=?, ENDERECO=?, EMAIL=? WHERE idFuncionario=?";
         save(sql, objFuncionario.getNome(), objFuncionario.getCargo(), objFuncionario.getSalario());    
     }
 
     public void excluir(Funcionario objFuncionario) {
-        String sql = "DELETE FROM FUNCIONARIO WHERE IDFUNCIONARIO=?";
+        String sql = "DELETE FROM funcionario WHERE idFuncionario=?";
         save(sql, objFuncionario.getIdFuncionario());
     }
 
     public List<Funcionario> buscarTodosFuncionarios() {
-        String sql = "SELECT * FROM FUNCIONARIO";
+        String sql = "SELECT * FROM funcionario";
         return buscarTodos(sql, new FuncionarioRowMapper());
     }
 
     public Funcionario buscarFuncionarioPorId(int id) {
-        String sql = "SELECT * FROM FUNCIONARIO WHERE IDFUNCIONARIO=?";
+        String sql = "SELECT * FROM funcionario WHERE idFuncionario=?";
         return buscarPorId(sql, new FuncionarioRowMapper(), id);
     }
 
@@ -45,7 +45,7 @@ public class FuncionarioDao extends GenericoDAO<Funcionario> {
         public Funcionario mapRow(ResultSet rs) throws SQLException {
             Funcionario objFuncionario = new Funcionario();
 
-            objFuncionario.setIdFuncionario(rs.getInt("IDFUNCIONARIO"));
+            objFuncionario.setIdFuncionario(rs.getInt("idFuncionario"));
             objFuncionario.setNome(rs.getString("NOME"));
             objFuncionario.setCargo(rs.getString("CARGO"));
             objFuncionario.setSalario(rs.getDouble("SALARIO"));

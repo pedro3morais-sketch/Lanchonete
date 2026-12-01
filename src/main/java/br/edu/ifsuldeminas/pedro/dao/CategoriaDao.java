@@ -16,27 +16,27 @@ import java.util.List;
 public class CategoriaDao extends GenericoDAO<Categoria> {
 
     public void salvar(Categoria objCategoria) {
-        String sql = "INSERT INTO CATEGORIA(NOME) VALUES(?)";
+        String sql = "INSERT INTO categoria(NOME) VALUES(?)";
         save(sql, objCategoria.getNome());
     }
 
     public void alterar(Categoria objCategoria) {
-        String sql = "UPDATE CATEGORIA SET NOME=? WHERE IDCATEGORIA=?";
+        String sql = "UPDATE categoria SET NOME=? WHERE idCategoria=?";
         save(sql, objCategoria.getNome(), objCategoria.getIdCategoria());    
     }
 
     public void excluir(Categoria objCategoria) {
-        String sql = "DELETE FROM CATEGORIA WHERE IDCATEGORIA=?";
+        String sql = "DELETE FROM categoria WHERE idCategoria=?";
         save(sql, objCategoria.getIdCategoria());
     }
 
     public List<Categoria> buscarTodasCategorias() {
-        String sql = "SELECT * FROM CATEGORIA";
+        String sql = "SELECT * FROM categoria";
         return buscarTodos(sql, new CategoriaRowMapper());
     }
 
     public Categoria buscarCategoriaPorId(int id) {
-        String sql = "SELECT * FROM CATEGORIA WHERE IDCATEGORIA=?";
+        String sql = "SELECT * FROM categoria WHERE idCategoria=?";
         return buscarPorId(sql, new CategoriaRowMapper(), id);
     }
 
@@ -46,7 +46,7 @@ public class CategoriaDao extends GenericoDAO<Categoria> {
         public Categoria mapRow(ResultSet rs) throws SQLException {
             Categoria objCategoria = new Categoria();
 
-            objCategoria.setIdCategoria(rs.getInt("IDCATEGORIA"));
+            objCategoria.setIdCategoria(rs.getInt("idCategoria"));
             objCategoria.setNome(rs.getString("NOME"));
 
 

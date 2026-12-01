@@ -15,25 +15,25 @@ import java.util.List;
  */
 public class ProdutoDao extends GenericoDAO<Produto>{
     public void salvar (Produto objProduto){
-        String sql = "INSERT INTO Produto(nome, precoVenda, idCategoria, quantidadeEstoque) VALUES(?,?,?,?)";
+        String sql = "INSERT INTO produto(nome, precoVenda, idCategoria, quantidadeEstoque) VALUES(?,?,?,?)";
         save(sql, objProduto.getNome(), objProduto.getPrecoVenda(), objProduto.getCategoria().getIdCategoria(), objProduto.getQuantidadeEstoque());
     }
     public void alterar(Produto objProduto){
-        String sql= "UPDATE Produto SET nome=?, precoVenda=?, idCategoria=?, quantidadeEstoque=? WHERE idProduto=?";
+        String sql= "UPDATE produto SET nome=?, precoVenda=?, idCategoria=?, quantidadeEstoque=? WHERE idProduto=?";
         save(sql, objProduto.getNome(), objProduto.getPrecoVenda(), objProduto.getCategoria().getIdCategoria(), objProduto.getQuantidadeEstoque(), objProduto.getIdProduto());
     }
     public void excluir(Produto objProduto){
-        String sql= "DELETE FROM Produto WHERE idProduto=?";
+        String sql= "DELETE FROM produto WHERE idProduto=?";
         save(sql, objProduto.getIdProduto());
     }
     
     public List<Produto> buscarTodosProdutos(){
-        String sql = "SELECT * FROM Produto";
+        String sql = "SELECT * FROM produto";
            return  buscarTodos(sql, new ProdutoRowMapper());
     }
     
     public Produto buscarProdutoPorId(int id){
-        String sql = "SELECT * FROM Produto WHERE idProduto=?";
+        String sql = "SELECT * FROM produto WHERE idProduto=?";
            return buscarPorId(sql, new ProdutoRowMapper(), id);
     }
     private static class ProdutoRowMapper implements RowMapper<Produto>{
