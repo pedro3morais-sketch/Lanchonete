@@ -11,6 +11,7 @@ RUN mvn clean package -DskipTests
 # Etapa 2: executar no GlassFish 7.0.9
 FROM omnifish/glassfish:7.0.9
 
-COPY --from=build /app/target/infoi_luizFelype-1.0-SNAPSHOT.war /opt/glassfish7/glassfish/domains/domain1/autodeploy/infoi_luizFelype.war
+COPY --from=build /app/target/infoi_luizFelype-1.0-SNAPSHOT.war /opt/glassfish7/glassfish/domains/domain1/autodeploy/ROOT.war
 
 EXPOSE 8080
+
