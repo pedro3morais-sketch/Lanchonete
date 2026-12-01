@@ -1,4 +1,3 @@
-
 # Etapa 1: compilar o projeto com Maven
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 
@@ -9,10 +8,9 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-# Etapa 2: executar no Payara
-FROM payara/server-full:6.2025.4-jdk17
+# Etapa 2: executar no GlassFish 7.0.9
+FROM omnifish/glassfish:7.0.9
 
-COPY --from=build /app/target/infoi_luizFelype-1.0-SNAPSHOT.war \
-    /opt/payara/deployments/infoi_luizFelype.war
+COPY --from=build /app/target/infoi_luizFelype-1.0-SNAPSHOT.war /opt/glassfish7/glassfish/domains/domain1/autodeploy/infoi_luizFelype.war
 
 EXPOSE 8080
