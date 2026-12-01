@@ -9,10 +9,10 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-# Etapa 2: executar no GlassFish 7.0.9
-FROM ghcr.io/eclipse-ee4j/glassfish:7.0.9
+# Etapa 2: executar no Payara
+FROM payara/server-full:6.2025.4-jdk17
 
 COPY --from=build /app/target/infoi_luizFelype-1.0-SNAPSHOT.war \
-    ${GLASSFISH_HOME}/glassfish/domains/domain1/autodeploy/infoi_luizFelype.war
+    /opt/payara/deployments/infoi_luizFelype.war
 
 EXPOSE 8080
